@@ -17,24 +17,26 @@
     Open the serial monitor at 115200 baud
 */
 
-#include <SparkFun_RV8803.h>
+#include <SparkFun_RV3032.h>
 
-RV8803 rtc;
+RV3032 rtc;
 
 //The below variables control what the date and time will be set to
 int sec = 2;
 int minute = 47;
 int hour = 14; //Set things in 24 hour mode
-int date = 2;
-int month = 3;
-int year = 2020;
-int weekday = 2;
+int date = 15;
+int month = 6;
+int year = 2026;
+int weekday = 1;
 
 void setup() {
 
+  Serial.begin(115200);
+  while (!Serial);
+
   Wire.begin();
 
-  Serial.begin(115200);
   Serial.println("Set Time on RTC");
 
   if (rtc.begin() == false) {

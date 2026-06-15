@@ -17,15 +17,17 @@
     Open the serial monitor at 115200 baud
 */
 
-#include <SparkFun_RV8803.h>
+#include <SparkFun_RV3032.h>
 
-RV8803 rtc;
+RV3032 rtc;
 
 void setup() {
 
+  Serial.begin(115200);
+  while (!Serial);
+
   Wire.begin();
 
-  Serial.begin(115200);
   Serial.println("Read Time from RTC Example");
 
   if (rtc.begin() == false) {
@@ -44,8 +46,8 @@ void loop() {
     Serial.print("RTC failed to update");
   }
 
-  String currentDate = rtc.stringDateUSA(); //Get the current date in mm/dd/yyyy format (we're weird)
-  //String currentDate = rtc.stringDate(); //Get the current date in dd/mm/yyyy format
+  String currentDate = rtc.stringDate(); //Get the current date in dd/mm/yyyy format
+  //String currentDate = rtc.stringDateUSA(); //Get the current date in mm/dd/yyyy format (for the US)
   String currentTime = rtc.stringTime(); //Get the time
   Serial.print(currentDate);
   Serial.print(" ");

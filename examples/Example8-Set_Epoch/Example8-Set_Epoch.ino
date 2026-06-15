@@ -15,15 +15,17 @@
     Open the serial monitor at 115200 baud
 */
 
-#include <SparkFun_RV8803.h>
+#include <SparkFun_RV3032.h>
 
-RV8803 rtc;
+RV3032 rtc;
 
 void setup() {
 
+  Serial.begin(115200);
+  while (!Serial);
+
   Wire.begin();
 
-  Serial.begin(115200);
   Serial.println("Set UNIX Epoch Time Example");
 
   if (rtc.begin() == false) {
@@ -34,8 +36,8 @@ void setup() {
     Serial.println("RTC online!");
   }
 
-  // Set the RTC time using UNIX Epoch time 
-  rtc.setEpoch(1609416000); // E.g. Thursday, December 31, 2020 12:00:00
+  // Set the RTC time using UNIX Epoch time
+  rtc.setEpoch(1781550879); // E.g. Monday, June 15, 2026 at 7:14:39 PM UTC
 }
 
 void loop() {
