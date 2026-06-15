@@ -15,15 +15,17 @@
     Open the serial monitor at 115200 baud
 */
 
-#include <SparkFun_RV8803.h>
+#include <SparkFun_RV3032.h>
 
-RV8803 rtc;
+RV3032 rtc;
 
 void setup() {
 
+  Serial.begin(115200);
+  while (!Serial);
+
   Wire.begin();
 
-  Serial.begin(115200);
   Serial.println("Print UNIX Epoch Time Example");
 
   if (rtc.begin() == false) {
